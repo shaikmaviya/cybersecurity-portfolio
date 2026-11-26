@@ -1,0 +1,18 @@
+.hero{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 80% 50%,#123b2d77,transparent 55%)}
+#network{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero>div:first-of-type{padding:12px 0}
+.scope{width:min(90%,440px);aspect-ratio:1;justify-self:center;position:relative;display:grid;place-items:center}
+.hero .scope .portrait{width:82%;box-shadow:0 0 28px #79fabc36}
+.orbit,.ticks{pointer-events:none;position:absolute;border-radius:50%}
+.orbit{inset:4%;background:conic-gradient(from 35deg,transparent 0 60%,#54eab366 85%,#c4ffbd 99%,transparent);mask:radial-gradient(closest-side,transparent 97%,black 98%);animation:orbit 7s linear infinite}
+.ticks{inset:0;background:repeating-conic-gradient(#81dbb1aa 0deg 1deg,transparent 1deg 7.5deg);mask:radial-gradient(closest-side,transparent 98%,black 98%);animation:orbit 80s linear reverse infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero h1 span{background:linear-gradient(110deg,#b5eda5 20%,#89ebd6 42%,#f4ffef 50%,#b5eda5 70%);background-size:240% 100%;background-clip:text;color:transparent;animation:spectrum 8s ease-in-out infinite alternate}
+@keyframes spectrum{to{background-position:100% 50%}}
+#motion{font:inherit;color:#b5eda5;border:1px solid #557561;background:#16231d;border-radius:100px;padding:5px 13px;cursor:pointer;min-width:108px}
+#motion:focus-visible{outline:2px solid #b5eda5;outline-offset:3px}
+.arrive{animation:arrive .55s ease-out both}
+@keyframes arrive{from{opacity:.45;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+html[data-paused] *{animation-play-state:paused!important;scroll-behavior:auto}
+html[data-paused] .arrive{animation:none}
+@media(prefers-reduced-motion:reduce){html:not([data-motion-enabled]) *{animation:none!important;scroll-behavior:auto}}
